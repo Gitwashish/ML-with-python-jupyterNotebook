@@ -1,0 +1,75 @@
+
+    //Ch : 1.machinelearing pipleine
+data => model => give predictions
+       (model-learn)
+
+
+x = input(to make prediction)
+y = output(think want as prediction)
+
+pass(x)=> model => get(y)
+
+
+from sklearn.datasets import load_boston
+
+sklearn two phase :1. create model | 2. make model learn from data( model.fit(x,Y))
+
+from sklear.neighbours import KNeighbourRegressor
+from sklear.linear_model import LinearRegression
+
+
+model = KNeighbourRegressor() //to predict a point take 5 neighrest points take the average give answer
+
+model.fit(x,Y)
+model.predict(x1) //Y1
+
+plt.scatter(pred,Y) //model pred vs actual/Ture answer
+
+
+X => [         scaller + model           ] => pred
+      (first scale x, then pass to model)
+          "this is called pipeline"
+
+ from sklear.Preporocessing import StandardScaler
+ from sklear.pipleline import pipleline
+
+ pipe = Pipeline([
+    {"scale",StandardScaler()},
+    {"model",KNeighbourRegressor()}
+ ])
+
+ pipe.fit(x,Y)
+ pipe.predict(x1) // better output 
+
+  pipe.get_params() //to see all paramenters we can tuick to make our model predict better
+
+
+    //Ch : 2.Preporocessing
+
+//outliers are the problem!
+1.StandardScaler vs 2.QuantileTransformer(much less influence by outliers) 
+
+3.polynomialFeatures
+
+
+x => [ Preporocessing step => model ]=> predict(Y)
+
+
+//oneHotEncoder(take array of data) => change text data to  => numeric data
+  
+  
+    //Ch : 3.Metrices
+
+//GridSearchCV
+
+//py-object or dictornary to => dataFrame:
+pd.DataFrame(object)
+
+
+    //Ch: 4.Meta-Estimetors
+ X => {[Preporocessing steps + model] => [might want to do some postProcessing steps]} => predict(y)
+
+ //DummyRegressor()
+
+    //Ch: 5.Human-Learn
+
